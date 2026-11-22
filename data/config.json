@@ -1,0 +1,30 @@
+{
+  "brand": {
+    "name": "V&V INSPIRAÇÕES",
+    "tagline": "Cada momento merece ser inesquecível.",
+    "concept": "Convites Digitais Cinematográficos Premium com qualidade de grandes estúdios de animação.",
+    "whatsappSales": "5511999999999",
+    "salesMessage": "Olá! Vi a demonstração do Convite Digital Cinematográfico e gostaria de encomendar para o meu evento!",
+    "instagram": "@vvinspiracoes",
+    "website": "https://vvinspiracoes.com.br"
+  },
+  "defaultEventId": "micaella-4anos",
+  "plans": [
+    {
+      "name": "Plano Prata (Express)",
+      "description": "Convite digital responsivo, contagem regressiva, localização Maps, confirmação RSVP e tema personalizado.",
+      "features": ["Layout mobile premium", "RSVP online", "Link Google Maps", "Música de fundo"]
+    },
+    {
+      "name": "Plano Ouro (Cinematográfico)",
+      "description": "Abertura cinematográfica completa de 8-15s, trilha sonora imersiva, galeria de fotos, Waze, calendário e painel administrativo.",
+      "features": ["Abertura cinematográfica", "Partículas e iluminação 3D", "Painel administrativo com senha", "Exportação Excel/CSV", "Galeria interativa", "Suporte VIP WhatsApp"],
+      "recommended": true
+    },
+    {
+      "name": "Plano Diamante (Exclusivo)",
+      "description": "Identidade visual 100% sob medida com personagens 3D originais, múltiplos cenários interativos e assessoria completa.",
+      "features": ["Tudo do Plano Ouro", "Personagens 3D exclusivos", "Domínio personalizado", "QR Code físico para impressão", "Gestão de convidados em tempo real"]
+    }
+  ]
+}

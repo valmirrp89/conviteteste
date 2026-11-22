@@ -1,0 +1,62 @@
+{
+  "id": "micaella-4anos",
+  "active": true,
+  "childName": "Micaella",
+  "age": "4 Anos",
+  "themeName": "Aventura Tropical no Mar",
+  "title": "4º Aniversário da Micaella! 🌺🌊",
+  "openingTitle": "Micaella",
+  "openingSubtitle": "FAZ 4 ANINHOS",
+  "openingQuote": "\"Você é nosso convidado especial para navegar nessa grande aventura tropical!\"",
+  "subtitle": "O horizonte me chama! Venha comemorar os 4 aninhos da Micaella em uma grande aventura tropical com piscina, sol e muita diversão!",
+  "description": "Se no dia fizer sol, teremos piscina liberada a partir das 10:00 da manhã! Traga roupa de banho e toalha para se refrescar. O corte do bolo e o parabéns serão às 16:00 em ponto! Venha comemorar esses 4 aninhos inesquecíveis da nossa linda Micaella!",
+  "date": "2026-12-19",
+  "time": "10:00",
+  "endTime": "18:00",
+  "cakeTime": "16:00",
+  "rsvpDeadline": "12/12/2026",
+  "locationName": "Ilha Tropical dos Sonhos - Espaço de Festas",
+  "address": "Rua Ouro Velho, 116 - Jardim das Cerejeiras, Cotia - SP, 06724-810",
+  "mapsUrl": "https://maps.app.goo.gl/HpEkjJv8sYh1sP4VA",
+  "wazeUrl": "https://waze.com/ul?ll=-23.6888821,-46.9207404&navigate=yes",
+  "whatsappGroupUrl": "https://chat.whatsapp.com/FdhFkFGozFEDvBZ2woKcJ0",
+  "whatsappGroupName": "Festa da Micaella 🌺",
+  "adminPassword": "AdminMicaella2026",
+  "coverPhoto": "assets/fotos/aniversariante_ia.jpg",
+  "musicUrl": "assets/audio/trilha-tema.mp3",
+  "musicTitle": "Trilha Sonora Cinematográfica Tropical",
+  "gallery": [
+    {
+      "url": "assets/fotos/aniversariante_ia.jpg",
+      "title": "Princesa da Aventura Tropical",
+      "caption": "Micaella com sua coroa floral de hibiscos e olhar cintilante de alegria."
+    },
+    {
+      "url": "assets/fotos/foto2.jpg",
+      "title": "Aventuras nas Areias Douradas",
+      "caption": "Explorando as conchinhas do oceano e estrelas do mar sob o sol da ilha."
+    },
+    {
+      "url": "assets/fotos/foto3_bolo.jpg",
+      "title": "O Bolo Mágico dos 4 Aninhos",
+      "caption": "Bolo temático tropical com velas faiscantes preparado para o grande parabéns!"
+    },
+    {
+      "url": "assets/fotos/cenario_tropical.jpg",
+      "title": "Cenário da Nossa Ilha Tropical",
+      "caption": "Águas cristalinas e coqueirais dourados prontos para acolher você e sua família."
+    }
+  ],
+  "features": {
+    "openingCinematic": true,
+    "backgroundMusic": true,
+    "photoGallery": true,
+    "countdown": true,
+    "rsvp": true,
+    "calendarButton": true,
+    "whatsappShare": true,
+    "qrCode": true,
+    "wazeButton": true,
+    "commercialBadge": true
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "guest_1732260000001",
+    "name": "Família Silva Santos",
+    "adults": 2,
+    "children": 2,
+    "companionNames": "Carlos, Mariana, Pedro (5 anos) e Clara (3 anos)",
+    "attending": true,
+    "message": "Parabéns linda Micaella! Estamos super ansiosos por essa festa maravilhosa na piscina!",
+    "confirmedAt": "2026-11-20T14:30:00.000Z"
+  },
+  {
+    "id": "guest_1732260000002",
+    "name": "Tia Juliana & Família",
+    "adults": 2,
+    "children": 1,
+    "companionNames": "Juliana, Roberto e Luquinhas",
+    "attending": true,
+    "message": "Com certeza estaremos aí! Contando os dias para abraçar a nossa princesinha!",
+    "confirmedAt": "2026-11-21T09:15:00.000Z"
+  },
+  {
+    "id": "guest_1732260000003",
+    "name": "Padrinho Lucas",
+    "adults": 1,
+    "children": 0,
+    "companionNames": "",
+    "attending": true,
+    "message": "Presença confirmadíssima! O dindo não perderia por nada no mundo!",
+    "confirmedAt": "2026-11-21T18:40:00.000Z"
+  }
+]

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | V&V INSPIRAÇÕES</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Nunito:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css?v=2.0">
+  <style>
+    /* Estilos Específicos do Painel Administrativo */
+    .admin-body {
+      background: #06111f;
+      color: #f4f1de;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-nav {
+      background: #0a1b30;
+      border-bottom: 1px solid rgba(255, 209, 102, 0.25);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-brand h2 {
+      font-family: var(--font-cinematic);
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: var(--primary-gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .admin-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* KPI METRICS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: rgba(13, 37, 63, 0.7);
+      border: 1px solid rgba(255, 209, 102, 0.2);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(244, 241, 222, 0.65);
+    }
+
+    .kpi-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary-gold);
+      line-height: 1;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--tropical-turquoise);
+    }
+
+    /* TABS */
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 12px 20px;
+      color: rgba(244, 241, 222, 0.7);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      color: var(--primary-gold);
+      border-bottom-color: var(--primary-gold);
+    }
+
+    /* TAB CONTENT */
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* GUESTS TABLE & CONTROLS */
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      max-width: 350px;
+      width: 100%;
+      padding: 10px 16px;
+      background: rgba(4, 13, 26, 0.8);
+      border: 1px solid rgba(255, 209, 102, 0.25);
+      border-radius: 12px;
+      color: #fff;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-export {
+      background: #107c41; /* Excel green */
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-export:hover { background: #0c6032; }
+
+    .guests-table-wrap {
+      background: rgba(13, 37, 63, 0.5);
+      border: 1px solid rgba(255, 209, 102, 0.2);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+
+    .guests-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    .guests-table th, .guests-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .guests-table th {
+      background: rgba(4, 13, 26, 0.7);
+      color: var(--primary-gold);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .status-tag {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .status-confirmed {
+      background: rgba(6, 214, 160, 0.2);
+      color: var(--tropical-turquoise);
+      border: 1px solid var(--tropical-turquoise);
+    }
+
+    .status-declined {
+      background: rgba(247, 37, 133, 0.2);
+      color: var(--sunset-coral);
+      border: 1px solid var(--sunset-coral);
+    }
+
+    .btn-del-guest {
+      background: rgba(247, 37, 133, 0.15);
+      border: 1px solid rgba(247, 37, 133, 0.4);
+      color: var(--sunset-coral);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .btn-del-guest:hover { background: var(--sunset-coral); color: #fff; }
+
+    /* EDIT FORM */
+    .edit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .edit-panel {
+      background: rgba(13, 37, 63, 0.6);
+      border: 1px solid rgba(255, 209, 102, 0.2);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .edit-panel h4 {
+      font-size: 1.1rem;
+      color: var(--primary-gold);
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 209, 102, 0.15);
+      padding-bottom: 8px;
+    }
+
+    .feature-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 24px;
+    }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #2b394e;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    input:checked + .slider { background-color: var(--tropical-turquoise); }
+    input:checked + .slider:before { transform: translateX(24px); }
+
+    /* LOGIN MODAL OVERLAY */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: #040c17;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-box {
+      max-width: 400px;
+      width: 100%;
+      background: #0a1b30;
+      border: 1px solid var(--primary-gold);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- OVERLAY DE LOGIN COM AUTENTICAÇÃO NO SERVIDOR -->
+  <div id="login-modal" class="login-overlay">
+    <div class="login-box">
+      <div style="font-size: 2.5rem; margin-bottom: 12px;">🔒</div>
+      <h3 style="font-family: var(--font-cinematic); color: var(--primary-gold); margin-bottom: 8px;">Acesso Restrito</h3>
+      <p style="font-size: 0.85rem; color: rgba(244, 241, 222, 0.7); margin-bottom: 20px;">
+        Painel Administrativo da Festa. Digite a senha cadastrada no servidor para gerenciar convidados.
+      </p>
+      
+      <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+        <div class="form-group" style="text-align: left;">
+          <label class="form-label">Senha de Administrador:</label>
+          <input type="password" id="admin-password-input" class="form-input" placeholder="Digite a senha..." required autofocus>
+        </div>
+        <p id="login-error-msg" style="color: var(--sunset-coral); font-size: 0.85rem; margin-bottom: 12px; display: none;"></p>
+        <button type="submit" class="btn-submit-luxury" style="margin-top: 5px;">Entrar no Painel 🔑</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGAÇÃO -->
+  <nav class="admin-nav">
+    <div class="nav-brand">
+      <span style="font-size: 1.4rem;">✨</span>
+      <h2>V&V INSPIRAÇÕES <span style="font-size: 0.8rem; color: var(--tropical-turquoise); font-family: var(--font-body);">| Gestão de Convidados</span></h2>
+    </div>
+    <div class="nav-actions">
+      <a href="index.html" target="_blank" class="luxury-pill-btn" style="background: rgba(6, 214, 160, 0.2); border-color: var(--tropical-turquoise);">
+        👁️ Ver Convite Ao Vivo
+      </a>
+      <button type="button" class="luxury-pill-btn" onclick="handleAdminLogout()">
+        Sair 🚪
+      </button>
+    </div>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL DO PAINEL -->
+  <main class="admin-container">
+    
+    <!-- CARDS DE MÉTRICAS (KPIs) -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total de Respostas</span>
+        <span class="kpi-value" id="kpi-total-responses">0</span>
+        <span class="kpi-sub">Famílias responderam</span>
+      </div>
+      <div class="kpi-card" style="border-color: var(--tropical-turquoise);">
+        <span class="kpi-label">Presenças Confirmadas</span>
+        <span class="kpi-value" id="kpi-attending" style="color: var(--tropical-turquoise);">0</span>
+        <span class="kpi-sub">Estarão presentes</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Adultos</span>
+        <span class="kpi-value" id="kpi-adults">0</span>
+        <span class="kpi-sub">Adultos confirmados</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Crianças</span>
+        <span class="kpi-value" id="kpi-children">0</span>
+        <span class="kpi-sub">Crianças confirmadas</span>
+      </div>
+      <div class="kpi-card" style="border-color: var(--primary-gold);">
+        <span class="kpi-label">Total Geral Pessoas</span>
+        <span class="kpi-value" id="kpi-total-people">0</span>
+        <span class="kpi-sub">Pessoas para o buffet</span>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO DE ABAS -->
+    <div class="admin-tabs">
+      <button type="button" class="tab-btn active" onclick="switchAdminTab('tab-guests', this)">
+        📋 Lista de Convidados
+      </button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('tab-settings', this)">
+        ⚙️ Configurações do Evento
+      </button>
+    </div>
+
+    <!-- ABA 1: LISTA DE CONVIDADOS -->
+    <section id="tab-guests" class="tab-pane active">
+      <div class="table-controls">
+        <input type="text" id="guest-search-input" class="search-input" placeholder="🔍 Pesquisar por nome ou acompanhante..." oninput="filterGuestsTable()">
+        
+        <div class="table-actions">
+          <select id="guest-status-filter" class="search-input" style="width: auto;" onchange="filterGuestsTable()">
+            <option value="all">Todos os Status</option>
+            <option value="confirmed">Apenas Confirmados</option>
+            <option value="declined">Apenas Recusados</option>
+          </select>
+          <button type="button" class="btn-export" onclick="exportToCsv()">
+            📊 Exportar Excel / CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="guests-table-wrap">
+        <table class="guests-table">
+          <thead>
+            <tr>
+              <th>Convidado</th>
+              <th>Status</th>
+              <th>Adultos</th>
+              <th>Crianças</th>
+              <th>Total</th>
+              <th>Acompanhantes</th>
+              <th>Mensagem</th>
+              <th>Data</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="guests-tbody">
+            <!-- Linhas geradas via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ABA 2: CONFIGURAÇÕES DO EVENTO -->
+    <section id="tab-settings" class="tab-pane">
+      <form id="event-settings-form" onsubmit="handleSaveEventSettings(event)">
+        <div class="edit-grid">
+          
+          <!-- Bloco 1: Dados da Aniversariante -->
+          <div class="edit-panel">
+            <h4>🎈 Aniversariante & Tema</h4>
+            <div class="form-group">
+              <label class="form-label">Nome da Criança / Anfitrião:</label>
+              <input type="text" id="edit-child-name" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Idade / Comemoração:</label>
+              <input type="text" id="edit-age" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nome do Tema:</label>
+              <input type="text" id="edit-theme-name" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Título Principal:</label>
+              <input type="text" id="edit-title" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Frase de Abertura:</label>
+              <input type="text" id="edit-opening-quote" class="form-input">
+            </div>
+          </div>
+
+          <!-- Bloco 2: Datas, Horários e Localização -->
+          <div class="edit-panel">
+            <h4>📅 Data, Horário e Local</h4>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Data (AAAA-MM-DD):</label>
+                <input type="date" id="edit-date" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Limite RSVP (DD/MM/AAAA):</label>
+                <input type="text" id="edit-rsvp-deadline" class="form-input">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Hora Início:</label>
+                <input type="time" id="edit-time" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hora Fim:</label>
+                <input type="time" id="edit-end-time" class="form-input">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hora do Parabéns e Bolo:</label>
+              <input type="text" id="edit-cake-time" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nome do Local:</label>
+              <input type="text" id="edit-location-name" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Endereço Completo:</label>
+              <input type="text" id="edit-address" class="form-input">
+            </div>
+          </div>
+
+          <!-- Bloco 3: Links e Mídias -->
+          <div class="edit-panel">
+            <h4>🌐 Links e Integrações</h4>
+            <div class="form-group">
+              <label class="form-label">Link do Google Maps:</label>
+              <input type="url" id="edit-maps-url" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Link do Waze:</label>
+              <input type="url" id="edit-waze-url" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Grupo do WhatsApp:</label>
+              <input type="url" id="edit-whatsapp-group" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Descrição / Dica da Piscina:</label>
+              <textarea id="edit-description" rows="4" class="form-textarea"></textarea>
+            </div>
+          </div>
+
+          <!-- Bloco 4: Funcionalidades & Senha -->
+          <div class="edit-panel">
+            <h4>🛠️ Funcionalidades & Segurança</h4>
+            
+            <div class="feature-toggle-row">
+              <span>Abertura Cinematográfica</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="toggle-opening" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="feature-toggle-row">
+              <span>Música de Fundo Automática</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="toggle-music" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="feature-toggle-row">
+              <span>Galeria de Fotos Interativa</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="toggle-gallery" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="feature-toggle-row">
+              <span>Contagem Regressiva</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="toggle-countdown" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="feature-toggle-row">
+              <span>Confirmação de Presença (RSVP)</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="toggle-rsvp" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+              <label class="form-label">Alterar Senha do Painel:</label>
+              <input type="text" id="edit-admin-password" class="form-input" placeholder="Nova senha administrativa...">
+            </div>
+
+            <button type="submit" class="btn-submit-luxury" style="margin-top: 18px;">
+              Salvar Alterações no Servidor 💾
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="admin.js?v=2.0"></script>
+</body>
+</html>

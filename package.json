@@ -1,0 +1,19 @@
+{
+  "name": "convite-cinematografico-vv",
+  "version": "2.0.0",
+  "description": "Convite Digital Cinematográfico Premium - V&V INSPIRAÇÕES",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "convite",
+    "cinematografico",
+    "premium",
+    "vv-inspiracoes",
+    "rsvp",
+    "moana",
+    "festa-infantil"
+  ],
+  "author": "V&V Inspirações"
+}
