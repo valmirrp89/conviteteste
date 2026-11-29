@@ -1,19 +1,22 @@
 {
-  "name": "convite-cinematografico-vv",
-  "version": "2.0.0",
-  "description": "Convite Digital Cinematográfico Premium - V&V INSPIRAÇÕES",
+  "name": "convite-micaella-moana",
+  "version": "1.0.0",
+  "description": "Convite Digital Cinematográfico - 4º Aniversário da Micaella (Tema Moana)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "keywords": [
     "convite",
-    "cinematografico",
-    "premium",
-    "vv-inspiracoes",
-    "rsvp",
     "moana",
-    "festa-infantil"
+    "micaella",
+    "rsvp",
+    "festa-infantil",
+    "render",
+    "nodejs"
   ],
-  "author": "V&V Inspirações"
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "author": "Valmir"
 }

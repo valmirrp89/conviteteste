@@ -1,35 +1,29 @@
-// Servidor Nativo Node.js - V&V INSPIRAÇÕES: Convite Cinematográfico Premium
-// Sem dependências externas - Pronto para rodar com 'node server.js'
+// Servidor Nativo Node.js - Convite Moana da Micaella (4 Anos)
+// Otimizado para Deploy no GitHub e Render (Zero Dependências Externas)
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const url = require('url');
 
 const PORT = process.env.PORT || 3000;
-const ROOT_DIR = __dirname;
-const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
-const EVENTS_DIR = path.join(DATA_DIR, 'events');
-const GUESTS_DIR = path.join(DATA_DIR, 'guests');
-const CONFIG_FILE = path.join(DATA_DIR, 'config.json');
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const DATA_DIR = path.join(__dirname, 'data');
+const EVENT_FILE = path.join(DATA_DIR, 'event.json');
+const GUESTS_FILE = path.join(DATA_DIR, 'guests.json');
 
-// Garantir diretórios estruturados
-[DATA_DIR, EVENTS_DIR, GUESTS_DIR, PUBLIC_DIR].forEach(dir => {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-});
+// Garantir diretórios
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+if (!fs.existsSync(PUBLIC_DIR)) fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 
-// Sessões em memória para Autenticação Segura no Servidor
-const activeSessions = new Map(); // token -> { eventId, createdAt, expiresAt }
+// Sessões em memória para autenticação do painel
+const activeSessions = new Map();
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 Horas
 
 function cleanExpiredSessions() {
   const now = Date.now();
   for (const [token, session] of activeSessions.entries()) {
-    if (session.expiresAt < now) {
-      activeSessions.delete(token);
-    }
+    if (session.expiresAt < now) activeSessions.delete(token);
   }
 }
 setInterval(cleanExpiredSessions, 15 * 60 * 1000);
@@ -77,6 +71,7 @@ function writeJSON(file, data) {
 function sendJSON(res, status, payload) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization'
@@ -89,7 +84,7 @@ function parseBody(req) {
     let body = '';
     req.on('data', chunk => {
       body += chunk.toString();
-      if (body.length > 2e6) { // 2MB
+      if (body.length > 2e6) {
         req.destroy();
         reject(new Error('Payload too large'));
       }
@@ -113,40 +108,15 @@ function getBearerToken(req) {
   return null;
 }
 
-function verifyAuth(req, expectedEventId = null) {
+function verifyAuth(req) {
   const token = getBearerToken(req);
   if (!token) return null;
   const session = activeSessions.get(token);
-  if (!session) return null;
-  if (session.expiresAt < Date.now()) {
-    activeSessions.delete(token);
-    return null;
-  }
-  if (expectedEventId && session.eventId && session.eventId !== expectedEventId) {
+  if (!session || session.expiresAt < Date.now()) {
+    if (session) activeSessions.delete(token);
     return null;
   }
   return session;
-}
-
-function getEventConfig(eventId) {
-  const config = readJSON(CONFIG_FILE, { defaultEventId: 'micaella-4anos' });
-  const actualId = eventId || config.defaultEventId || 'micaella-4anos';
-  const filePath = path.join(EVENTS_DIR, `${actualId}.json`);
-  if (!fs.existsSync(filePath)) {
-    // Retornar default se não achar
-    const fallbackPath = path.join(EVENTS_DIR, `${config.defaultEventId}.json`);
-    if (fs.existsSync(fallbackPath)) {
-      return { id: config.defaultEventId, ...readJSON(fallbackPath) };
-    }
-    return null;
-  }
-  return { id: actualId, ...readJSON(filePath) };
-}
-
-function getGuestsFile(eventId) {
-  const config = readJSON(CONFIG_FILE, { defaultEventId: 'micaella-4anos' });
-  const actualId = eventId || config.defaultEventId || 'micaella-4anos';
-  return path.join(GUESTS_DIR, `${actualId}.json`);
 }
 
 const server = http.createServer(async (req, res) => {
@@ -167,85 +137,52 @@ const server = http.createServer(async (req, res) => {
   }
 
   // -------------------------------------------------------------
-  // API: CONFIGURAÇÕES GLOBAIS E MARCA V&V INSPIRAÇÕES
-  // -------------------------------------------------------------
-  if (pathname === '/api/config' && method === 'GET') {
-    const config = readJSON(CONFIG_FILE, {});
-    return sendJSON(res, 200, config);
-  }
-
-  // -------------------------------------------------------------
   // API: DETALHES DO EVENTO (PÚBLICO)
   // -------------------------------------------------------------
   if (pathname === '/api/event' && method === 'GET') {
-    const eventId = query.get('id');
-    const event = getEventConfig(eventId);
-    if (!event) {
-      return sendJSON(res, 404, { error: 'Evento não encontrado' });
-    }
-    // Sanitizar dados sensíveis do retorno público
+    const event = readJSON(EVENT_FILE, {});
     const safeEvent = { ...event };
     delete safeEvent.adminPassword;
     return sendJSON(res, 200, safeEvent);
   }
 
   // -------------------------------------------------------------
-  // API: AUTENTICAÇÃO SEGURA NO SERVIDOR (LOGIN)
+  // API: AUTENTICAÇÃO DO PAINEL (LOGIN)
   // -------------------------------------------------------------
   if (pathname === '/api/auth/login' && method === 'POST') {
     try {
       const body = await parseBody(req);
-      const { eventId, password } = body;
-      const event = getEventConfig(eventId);
+      const { password } = body;
+      const event = readJSON(EVENT_FILE, {});
+      const expectedPassword = event.adminPassword || 'Micaella2022';
 
-      if (!event) {
-        return sendJSON(res, 404, { error: 'Evento não encontrado' });
-      }
-
-      const expectedPassword = event.adminPassword || 'AdminVVEvents2026';
       if (!password || password.trim() !== expectedPassword.trim()) {
-        return sendJSON(res, 401, { error: 'Senha administrativa incorreta.' });
+        return sendJSON(res, 401, { error: 'Senha incorreta. Verifique e tente novamente.' });
       }
 
-      // Gerar token de sessão criptográfico seguro
       const token = crypto.randomBytes(32).toString('hex');
-      const session = {
-        eventId: event.id,
+      activeSessions.set(token, {
         createdAt: Date.now(),
         expiresAt: Date.now() + SESSION_TTL_MS
-      };
-      activeSessions.set(token, session);
+      });
 
       return sendJSON(res, 200, {
         success: true,
         token,
-        eventId: event.id,
         childName: event.childName,
         expiresIn: SESSION_TTL_MS
       });
     } catch (e) {
-      return sendJSON(res, 500, { error: 'Falha no processamento do login.' });
+      return sendJSON(res, 500, { error: 'Erro ao processar login.' });
     }
   }
 
-  // -------------------------------------------------------------
-  // API: VERIFICAÇÃO DE SESSÃO ATIVA
-  // -------------------------------------------------------------
   if (pathname === '/api/auth/check' && method === 'GET') {
     const session = verifyAuth(req);
-    if (!session) {
-      return sendJSON(res, 401, { authenticated: false });
-    }
-    return sendJSON(res, 200, {
-      authenticated: true,
-      eventId: session.eventId,
-      expiresAt: session.expiresAt
-    });
+    if (!session) return sendJSON(res, 401, { authenticated: false });
+    return sendJSON(res, 200, { authenticated: true });
   }
 
-  // -------------------------------------------------------------
-  // API: LOGOUT
-  // -------------------------------------------------------------
   if (pathname === '/api/auth/logout' && method === 'POST') {
     const token = getBearerToken(req);
     if (token) activeSessions.delete(token);
@@ -253,31 +190,25 @@ const server = http.createServer(async (req, res) => {
   }
 
   // -------------------------------------------------------------
-  // API: RSVP - CONFIRMAÇÃO DE PRESENÇA (PÚBLICO)
+  // API: CONFIRMAÇÃO DE PRESENÇA (RSVP)
   // -------------------------------------------------------------
   if (pathname === '/api/rsvp' && method === 'POST') {
     try {
       const body = await parseBody(req);
-      const { eventId, name, adults, children, companionNames, attending, message } = body;
+      const { name, adults, children, companionNames, attending, message } = body;
 
       if (!name || !name.trim()) {
         return sendJSON(res, 400, { error: 'Por favor, informe seu nome completo.' });
       }
 
-      const event = getEventConfig(eventId);
-      const actualEventId = event ? event.id : (eventId || 'micaella-4anos');
-      const guestsFile = getGuestsFile(actualEventId);
-      const guests = readJSON(guestsFile, []);
-
       const isAttending = attending !== false && attending !== 'false' && attending !== 0 && attending !== '0';
-      const parsedAdults = isAttending ? Math.max(1, parseInt(adults, 10) || 1) : 0;
-      const parsedChildren = isAttending ? Math.max(0, parseInt(children, 10) || 0) : 0;
+      const guests = readJSON(GUESTS_FILE, []);
 
       const newGuest = {
         id: `guest_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         name: name.trim(),
-        adults: parsedAdults,
-        children: parsedChildren,
+        adults: isAttending ? Math.max(1, parseInt(adults, 10) || 1) : 0,
+        children: isAttending ? Math.max(0, parseInt(children, 10) || 0) : 0,
         attending: isAttending,
         companionNames: (companionNames || '').trim(),
         message: (message || '').trim(),
@@ -285,17 +216,16 @@ const server = http.createServer(async (req, res) => {
       };
 
       guests.unshift(newGuest);
-      writeJSON(guestsFile, guests);
+      writeJSON(GUESTS_FILE, guests);
 
       return sendJSON(res, 201, {
         success: true,
         message: isAttending
-          ? `Que alegria ter você com a gente, ${name.trim()}! Presença confirmada com sucesso! 🌺`
-          : `Sentiremos sua falta, ${name.trim()}! Agradecemos o carinho em avisar. ❤️`,
+          ? `Presença confirmada com sucesso, ${name.trim()}! Mal podemos esperar para comemorar juntos! 🌺🌊`
+          : `Sentiremos sua falta, ${name.trim()}! Agradecemos por nos avisar. ❤️`,
         guest: newGuest
       });
     } catch (e) {
-      console.error('Erro no RSVP:', e);
       return sendJSON(res, 500, { error: 'Erro ao registrar confirmação.' });
     }
   }
@@ -309,10 +239,7 @@ const server = http.createServer(async (req, res) => {
       return sendJSON(res, 401, { error: 'Acesso negado. Faça login no painel.' });
     }
 
-    const eventId = query.get('id') || session.eventId;
-    const guestsFile = getGuestsFile(eventId);
-    const guests = readJSON(guestsFile, []);
-
+    const guests = readJSON(GUESTS_FILE, []);
     const stats = guests.reduce(
       (acc, g) => {
         if (g.attending !== false) {
@@ -344,15 +271,10 @@ const server = http.createServer(async (req, res) => {
   // -------------------------------------------------------------
   if (pathname.startsWith('/api/admin/guests/') && method === 'DELETE') {
     const session = verifyAuth(req);
-    if (!session) {
-      return sendJSON(res, 401, { error: 'Acesso negado.' });
-    }
+    if (!session) return sendJSON(res, 401, { error: 'Acesso negado.' });
 
     const guestId = pathname.replace('/api/admin/guests/', '').trim();
-    const eventId = query.get('id') || session.eventId;
-    const guestsFile = getGuestsFile(eventId);
-    let guests = readJSON(guestsFile, []);
-
+    let guests = readJSON(GUESTS_FILE, []);
     const initialLen = guests.length;
     guests = guests.filter(g => g.id !== guestId);
 
@@ -360,15 +282,14 @@ const server = http.createServer(async (req, res) => {
       return sendJSON(res, 404, { error: 'Convidado não encontrado.' });
     }
 
-    writeJSON(guestsFile, guests);
-    return sendJSON(res, 200, { success: true, message: 'Convidado removido.' });
+    writeJSON(GUESTS_FILE, guests);
+    return sendJSON(res, 200, { success: true });
   }
 
   // -------------------------------------------------------------
-  // API ADMIN: EXPORTAR CONVIDADOS EM CSV / EXCEL (PROTEGIDO)
+  // API ADMIN: EXPORTAR CSV / EXCEL (PROTEGIDO)
   // -------------------------------------------------------------
   if (pathname === '/api/admin/export-csv' && method === 'GET') {
-    // Permitir token via query param para download direto via link no browser
     const token = query.get('token') || getBearerToken(req);
     const session = token ? activeSessions.get(token) : null;
     if (!session || session.expiresAt < Date.now()) {
@@ -376,11 +297,7 @@ const server = http.createServer(async (req, res) => {
       return res.end('Acesso expirado ou negado. Faça login novamente.');
     }
 
-    const eventId = query.get('id') || session.eventId;
-    const guestsFile = getGuestsFile(eventId);
-    const guests = readJSON(guestsFile, []);
-
-    // UTF-8 BOM para Excel reconhecer acentuação perfeitamente
+    const guests = readJSON(GUESTS_FILE, []);
     let csv = '\uFEFF';
     csv += 'Nome do Convidado;Status;Adultos;Crianças;Total Pessoas;Acompanhantes;Mensagem / Recado;Data da Confirmação\n';
 
@@ -398,38 +315,32 @@ const server = http.createServer(async (req, res) => {
 
     res.writeHead(200, {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': `attachment; filename="lista_convidados_${eventId}.csv"`,
+      'Content-Disposition': 'attachment; filename="convidados_micaella.csv"',
       'Access-Control-Allow-Origin': '*'
     });
     return res.end(csv);
   }
 
   // -------------------------------------------------------------
-  // API ADMIN: ATUALIZAR DADOS DO EVENTO (PROTEGIDO)
+  // API ADMIN: EDITAR EVENTO (PROTEGIDO)
   // -------------------------------------------------------------
   if (pathname === '/api/admin/event' && method === 'POST') {
     const session = verifyAuth(req);
-    if (!session) {
-      return sendJSON(res, 401, { error: 'Acesso negado.' });
-    }
+    if (!session) return sendJSON(res, 401, { error: 'Acesso negado.' });
 
     try {
       const body = await parseBody(req);
-      const eventId = body.id || session.eventId;
-      const eventFilePath = path.join(EVENTS_DIR, `${eventId}.json`);
-      const existing = readJSON(eventFilePath, {});
-
-      // Mesclar dados com segurança
-      const updated = {
-        ...existing,
-        ...body,
-        id: eventId
-      };
-
-      writeJSON(eventFilePath, updated);
-      return sendJSON(res, 200, { success: true, event: updated });
+      if (body && typeof body.adminPassword === 'string' && !body.adminPassword.trim()) {
+        delete body.adminPassword;
+      }
+      const existing = readJSON(EVENT_FILE, {});
+      const updated = { ...existing, ...body };
+      writeJSON(EVENT_FILE, updated);
+      const safeUpdated = { ...updated };
+      delete safeUpdated.adminPassword;
+      return sendJSON(res, 200, { success: true, event: safeUpdated });
     } catch (e) {
-      return sendJSON(res, 400, { error: 'Dados inválidos ao salvar evento.' });
+      return sendJSON(res, 400, { error: 'Erro ao salvar evento.' });
     }
   }
 
@@ -439,7 +350,6 @@ const server = http.createServer(async (req, res) => {
   let reqPath = pathname === '/' ? '/index.html' : pathname;
   let safePath = path.normalize(path.join(PUBLIC_DIR, reqPath));
 
-  // Proteção Directory Traversal
   if (!safePath.startsWith(PUBLIC_DIR)) {
     res.writeHead(403);
     return res.end('Acesso Negado');
@@ -447,7 +357,6 @@ const server = http.createServer(async (req, res) => {
 
   fs.stat(safePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      // Fallback para index.html em caso de SPA
       const fallbackIndex = path.join(PUBLIC_DIR, 'index.html');
       if (fs.existsSync(fallbackIndex)) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -464,7 +373,7 @@ const server = http.createServer(async (req, res) => {
     const totalSize = stats.size;
     const range = req.headers.range;
 
-    // HTTP Range Requests para áudio e mídia contínua
+    // HTTP 206 Partial Content para Streaming de Áudio no Safari/iOS e Chrome
     if (range) {
       const parts = range.replace(/bytes=/, "").split("-");
       const start = parseInt(parts[0], 10);
@@ -489,12 +398,16 @@ const server = http.createServer(async (req, res) => {
       });
       fileStream.pipe(res);
     } else {
-      res.writeHead(200, {
+      const headers = {
         'Content-Length': totalSize,
         'Accept-Ranges': 'bytes',
         'Content-Type': contentType,
         'Access-Control-Allow-Origin': '*'
-      });
+      };
+      if (['.html', '.js', '.css'].includes(ext)) {
+        headers['Cache-Control'] = 'no-cache';
+      }
+      res.writeHead(200, headers);
       fs.createReadStream(safePath).pipe(res);
     }
   });
@@ -502,10 +415,9 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`================================================================`);
-  console.log(`🎬 V&V INSPIRAÇÕES - CONVITE DIGITAL CINEMATOGRÁFICO PREMIUM`);
-  console.log(`✨ Conceito: Cada momento merece ser inesquecível.`);
-  console.log(`🌐 Servidor rodando em: http://localhost:${PORT}`);
+  console.log(`🌺🌊 CONVITE ESPECIAL: 4º ANIVERSÁRIO DA MICAELLA (MOANA)`);
+  console.log(`🌐 Servidor rodando na porta ${PORT}: http://localhost:${PORT}`);
   console.log(`📊 Painel Administrativo: http://localhost:${PORT}/admin.html`);
-  console.log(`💼 Demonstração Comercial: http://localhost:${PORT}/#comercial`);
+  console.log(`🔑 Senha do Painel: Micaella2022`);
   console.log(`================================================================`);
 });

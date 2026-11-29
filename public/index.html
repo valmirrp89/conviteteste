@@ -3,61 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>V&V INSPIRAÇÕES | Convite Digital Cinematográfico Premium</title>
+  <title>4º Aniversário da Micaella! 🌺🌊 | Convite Especial Moana</title>
   
   <!-- Meta tags sociais & OpenGraph -->
-  <meta name="description" content="Convite Digital Cinematográfico Premium da Micaella. Uma experiência mágica e inesquecível criada por V&V Inspirações.">
-  <meta property="og:title" content="Convite Especial: 4º Aniversário da Micaella! 🌺🌊">
-  <meta property="og:description" content="O horizonte nos chama! Venha viver essa grande aventura com piscina, sol e alegria!">
-  <meta property="og:image" content="assets/fotos/aniversariante_ia.jpg">
+  <meta name="description" content="Convite Especial do 4º Aniversário da Micaella! Venha viver uma grande aventura tropical com piscina, sol e alegria!">
+  <meta property="og:title" content="4º Aniversário da Micaella! 🌺🌊">
+  <meta property="og:description" content="O horizonte me chama! Venha comemorar os 4 aninhos da Micaella em uma grande aventura tropical!">
+  <meta property="og:image" content="assets/fotos/aniversariante.jpg">
   <meta property="og:type" content="website">
 
-  <!-- Google Fonts de Alta Fidelidade -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
   
-  <!-- Estilos Premium -->
-  <link rel="stylesheet" href="style.css?v=2.0">
+  <link rel="stylesheet" href="style.css?v=2.2">
 </head>
-<body class="theme-cinematic-tropical">
+<body class="theme-moana-cinematic">
 
   <!-- ============================================================== -->
-  <!-- 1. ABERTURA CINEMATOGRÁFICA (EXPERIÊNCIA IMERSIVA DE ABERTURA)   -->
+  <!-- 1. ABERTURA CINEMATOGRÁFICA                                    -->
   <!-- ============================================================== -->
-  <div id="cinematic-curtain" class="cinematic-overlay" role="dialog" aria-modal="true" aria-label="Abertura Cinematográfica">
-    <!-- Canvas de Partículas Estelares / Brilhos Flutuantes -->
+  <div id="cinematic-curtain" class="cinematic-overlay" role="dialog" aria-modal="true" aria-label="Abertura do Convite">
     <canvas id="intro-particles-canvas" class="intro-canvas"></canvas>
 
     <div class="cinematic-content">
-      <!-- Assinatura da Produtora / Marca -->
       <div class="brand-signature" id="intro-brand">
-        <span class="brand-sparkle">✨</span>
-        <span class="brand-name">V&V INSPIRAÇÕES</span>
+        <span class="brand-sparkle">🌺</span>
+        <span class="brand-name">UM MAR DE AVENTURAS</span>
         <span class="brand-tagline">APRESENTA UMA CELEBRAÇÃO INESQUECÍVEL</span>
       </div>
 
-      <!-- Revelação do Cenário e Título 3D -->
       <div class="cinematic-hero-reveal" id="intro-hero">
-        <div class="cinematic-badge">🌺 Uma Aventura Inesquecível 🌊</div>
+        <div class="cinematic-badge">🌊 Tema Moana ⛵</div>
         <h1 class="cinematic-title" id="intro-title">Micaella</h1>
         <div class="cinematic-age-tag" id="intro-age">FAZ 4 ANINHOS</div>
-        <p class="cinematic-quote" id="intro-quote">"Você é nosso convidado especial para navegar nesse dia mágico!"</p>
+        <p class="cinematic-quote" id="intro-quote">"O horizonte me chama! Venha viver uma grande aventura tropical no meu 4º aniversário!"</p>
       </div>
 
-      <!-- Barra de Ação da Abertura -->
       <div class="cinematic-actions">
         <button type="button" id="btn-enter-experience" class="btn-enter-cinematic" aria-label="Entrar na Experiência com Som">
           <span class="btn-pulse-ring"></span>
-          <span class="btn-icon">✨</span>
+          <span class="btn-icon">🌺</span>
           <span class="btn-text">ENTRAR NA EXPERIÊNCIA</span>
           <span class="btn-sound-indicator">🔊</span>
         </button>
 
         <div class="intro-controls">
-          <button type="button" id="btn-sound-toggle-intro" class="btn-text-subtle" title="Ligar ou desligar som">
-            <span id="intro-sound-icon">🎵 Música Ativada</span>
-          </button>
           <button type="button" id="btn-skip-intro" class="btn-text-subtle" title="Pular Abertura">
             Pular Introdução ⏭️
           </button>
@@ -76,10 +68,8 @@
   <!-- ============================================================== -->
   <!-- 2. AMBIENTE VISUAL & EFEITOS DE FUNDO                          -->
   <!-- ============================================================== -->
-  <!-- Canvas de Partículas Tropicais Interativas (Pétalas e Brilhos) -->
   <canvas id="ambient-particles-canvas" class="ambient-canvas"></canvas>
 
-  <!-- Elementos Tropicais Flutuantes em Profundidade Parallax -->
   <div class="parallax-decorations" aria-hidden="true">
     <span class="floating-flora f1">🌺</span>
     <span class="floating-flora f2">🌊</span>
@@ -96,10 +86,9 @@
   <!-- ============================================================== -->
   <header class="top-control-bar" id="top-bar">
     <div class="control-bar-inner">
-      <!-- Player de Áudio Sofisticado com Equalizador -->
       <button type="button" id="btn-music-toggle" class="luxury-pill-btn music-btn" aria-label="Controlar Música">
         <span class="pulse-note-icon" id="music-icon">🎵</span>
-        <span class="pill-text" id="music-label">Trilha Sonora</span>
+        <span class="pill-text" id="music-label">Música da Moana 🌺</span>
         <span class="mini-equalizer" id="equalizer" aria-hidden="true">
           <span class="eq-bar bar1"></span>
           <span class="eq-bar bar2"></span>
@@ -107,50 +96,39 @@
         </span>
       </button>
 
-      <!-- Botão de Demonstração / Como Comprar V&V Inspirações -->
-      <button type="button" class="luxury-pill-btn commercial-btn" onclick="openCommercialModal()">
-        <span class="icon">💎</span>
-        <span class="pill-text">Comprar Este Modelo</span>
-      </button>
-
-      <!-- Acesso Rápido ao Painel Administrativo -->
       <a href="admin.html" class="luxury-pill-btn admin-btn" title="Área Administrativa">
         <span class="icon">⚙️</span>
         <span class="pill-text">Painel</span>
       </a>
     </div>
 
-    <!-- Elemento de Áudio HTML5 -->
     <audio id="audio-theme" loop preload="auto">
-      <source src="assets/audio/trilha-tema.mp3" type="audio/mpeg">
+      <source src="assets/audio/moana-musica.mp3" type="audio/mpeg">
     </audio>
   </header>
 
   <!-- ============================================================== -->
-  <!-- 4. CONTEÚDO PRINCIPAL DO CONVITE (DESIGN CINEMATOGRÁFICO)       -->
+  <!-- 4. CONTEÚDO PRINCIPAL DO CONVITE                               -->
   <!-- ============================================================== -->
   <main class="main-container">
 
-    <!-- HERO SECTION: FOTO IA EM MOLDURA CINEMATOGRÁFICA -->
+    <!-- HERO SECTION: FOTO REAL DA MICAELLA COM MOLDURA TROPICAL -->
     <section class="hero-section">
       <div class="cinematic-ribbon">
-        <span>✨ CONVITE DIGITAL EXCLUSIVO ✨</span>
+        <span>🌺 VOCÊ É NOSSO CONVIDADO ESPECIAL 🌊</span>
       </div>
 
       <div class="portrait-container">
         <div class="portrait-glow-halo"></div>
-        <div class="portrait-frame" id="portrait-frame">
-          <div class="ripple-wave"></div>
-          <img id="child-photo" src="assets/fotos/aniversariante_ia.jpg" alt="Foto da Aniversariante Micaella (Gerada por IA)" class="portrait-image">
+        <div class="portrait-frame" id="portrait-frame" title="Toque na foto para ouvir a música!">
+          <img id="child-photo" src="assets/fotos/aniversariante.jpg" alt="Foto da Aniversariante Micaella" class="portrait-image">
           
-          <!-- Elementos decorativos nos cantos da moldura -->
           <div class="frame-flower tr">🌺</div>
           <div class="frame-flower bl">🌴</div>
           <div class="frame-flower br">🐚</div>
           <div class="frame-flower tl">✨</div>
 
-          <!-- Botão interativo sobre a foto -->
-          <button type="button" class="photo-sound-touch" id="btn-touch-photo" aria-label="Tocar Trilha Sonora">
+          <button type="button" class="photo-sound-touch" id="btn-touch-photo" aria-label="Tocar Música">
             <span class="play-symbol">▶️</span>
             <span class="play-hint">Toque para ouvir a música</span>
           </button>
@@ -158,12 +136,50 @@
       </div>
 
       <div class="celebration-header">
-        <div class="theme-tagline" id="event-theme-tag">🌊 Tema: Aventura Tropical ⛵</div>
+        <div class="theme-tagline" id="event-theme-tag">🌊 Tema: Moana - Um Mar de Aventuras ⛵</div>
         <h2 class="celebration-title" id="event-title">4º Aniversário da Micaella!</h2>
-        <div class="age-badge" id="event-age-badge">🌺 4 Aninhos de Pura Magia 🌺</div>
+        <div class="age-badge" id="event-age-badge">🌺 4 Aninhos de Pura Alegria 🌺</div>
         <p class="celebration-subtitle" id="event-subtitle">
           O horizonte me chama! Venha comemorar os 4 aninhos da Micaella em uma grande aventura tropical com piscina, sol e muita diversão!
         </p>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- MEGA DESTAQUE DE DATA E HORÁRIO DO EVENTO                      -->
+    <!-- ============================================================== -->
+    <section class="card date-time-feature-card" id="section-date-time-feature">
+      <div class="card-glow-bg"></div>
+      <div class="feature-badge" id="feature-badge">🌺 SALVE ESTA DATA ESPECIAL 🌊</div>
+
+      <div class="date-time-banner">
+        <!-- Monumento Visual do Calendário -->
+        <div class="calendar-monument">
+          <div class="cal-top-header" id="cal-top-header">DEZEMBRO 2026</div>
+          <div class="cal-big-day" id="cal-big-day">19</div>
+          <div class="cal-day-name" id="cal-day-name">SÁBADO</div>
+        </div>
+
+        <!-- Bloco de Horários com Máximo Destaque -->
+        <div class="time-schedule-block">
+          <div class="schedule-item main-time">
+            <span class="sched-icon">⏰</span>
+            <div class="sched-info">
+              <span class="sched-label" id="feature-time-label">Horário da Festa:</span>
+              <strong class="sched-val" id="feature-time-display">10:00 às 18:00</strong>
+              <span class="sched-sub" id="feature-time-note">☀️ Piscina liberada o dia todo!</span>
+            </div>
+          </div>
+
+          <div class="schedule-item cake-time-highlight">
+            <span class="sched-icon">🎂</span>
+            <div class="sched-info">
+              <span class="sched-label" id="feature-cake-label">Hora do Bolo & Parabéns:</span>
+              <strong class="sched-val cake-val" id="feature-cake-display">16:00 da tarde</strong>
+              <span class="sched-sub" id="feature-cake-note">Momento especial do bolo e velinhas!</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -171,7 +187,7 @@
     <section class="card countdown-card" id="section-countdown">
       <div class="card-glow-bg"></div>
       <h3 class="card-headline">
-        <span class="icon">⛵</span> O Nosso Barco Zarpa Em:
+        <span class="icon">⛵</span> O Barco Zarpa Em:
       </h3>
       <div class="countdown-grid" id="countdown-grid">
         <div class="time-tile">
@@ -191,7 +207,7 @@
           <span class="time-label">Seg</span>
         </div>
       </div>
-      <p class="countdown-footer-text">Não perca o horário de embarque nessa aventura!</p>
+      <p class="countdown-footer-text">Prepare o coração para uma grande aventura no oceano!</p>
     </section>
 
     <!-- PROGRAMAÇÃO E DETALHES DO EVENTO -->
@@ -207,7 +223,7 @@
           <div class="detail-content">
             <span class="detail-title">Data do Evento</span>
             <strong class="detail-value" id="event-date-display">19 de Dezembro de 2026</strong>
-            <span class="detail-sub">Sábado ensolarado</span>
+            <span class="detail-sub" id="event-date-sub">Sábado de Sol e Diversão</span>
           </div>
         </div>
 
@@ -216,7 +232,7 @@
           <div class="detail-content">
             <span class="detail-title">Horário</span>
             <strong class="detail-value" id="event-time-display">10:00 às 18:00</strong>
-            <span class="detail-sub">Piscina liberada o dia todo!</span>
+            <span class="detail-sub" id="event-time-note">☀️ Piscina liberada o dia todo!</span>
           </div>
         </div>
 
@@ -224,8 +240,8 @@
           <div class="detail-icon">🎂</div>
           <div class="detail-content">
             <span class="detail-title">Parabéns & Bolo</span>
-            <strong class="detail-value" id="event-cake-display">Às 16:00 em ponto</strong>
-            <span class="detail-sub">Momento do bolo e velinhas!</span>
+            <strong class="detail-value" id="event-cake-display">Às 16:00 da tarde</strong>
+            <span class="detail-sub" id="event-cake-note">Momento especial do bolo e velinhas!</span>
           </div>
         </div>
 
@@ -233,8 +249,8 @@
           <div class="detail-icon">📍</div>
           <div class="detail-content">
             <span class="detail-title">Localização</span>
-            <strong class="detail-value" id="event-location-name">Ilha Tropical dos Sonhos</strong>
-            <span class="detail-sub" id="event-address-display">Rua Ouro Velho, 116</span>
+            <strong class="detail-value" id="event-location-name">Festa da Micaella</strong>
+            <span class="detail-sub" id="event-address-display">Rua Ouro Velho, 116 - Jardim das Cerejeiras, Cotia - SP</span>
           </div>
         </div>
       </div>
@@ -243,17 +259,17 @@
       <div class="special-note-box">
         <div class="note-icon">🏊‍♀️☀️</div>
         <div class="note-text" id="event-description-display">
-          Se no dia fizer sol, teremos piscina liberada a partir das 10:00 da manhã! Traga roupa de banho e toalha para se refrescar. O corte do bolo será às 16:00! Venha comemorar esses 4 aninhos inesquecíveis da nossa linda Micaella!
+          Se no dia tiver sol, teremos piscina liberada a partir das 10:00 da manhã! Traga roupa de banho e toalha para se refrescar. O corte do bolo será às 16:00 da tarde! Venha comemorar esses 4 aninhos inesquecíveis da nossa linda Micaella!
         </div>
       </div>
 
       <!-- Botões de Rotas (Google Maps + Waze) -->
       <div class="route-buttons-container">
-        <a id="btn-google-maps" href="https://www.google.com/maps/search/?api=1&query=Rua+Ouro+Velho%2C+116" target="_blank" rel="noopener" class="btn-route maps-btn">
+        <a id="btn-google-maps" href="https://maps.app.goo.gl/HpEkjJv8sYh1sP4VA" target="_blank" rel="noopener" class="btn-route maps-btn">
           <span class="btn-icon">🗺️</span>
           <span>Abrir no Google Maps</span>
         </a>
-        <a id="btn-waze" href="https://waze.com/ul?q=Rua+Ouro+Velho+116" target="_blank" rel="noopener" class="btn-route waze-btn">
+        <a id="btn-waze" href="https://waze.com/ul?ll=-23.6888821,-46.9207404&navigate=yes" target="_blank" rel="noopener" class="btn-route waze-btn">
           <span class="btn-icon">🚗</span>
           <span>Navegar pelo Waze</span>
         </a>
@@ -273,16 +289,16 @@
       </div>
     </section>
 
-    <!-- GALERIA DE FOTOS INTERATIVA COM LIGHTBOX -->
+    <!-- GALERIA DE FOTOS DA MICAELLA COM LIGHTBOX -->
     <section class="card gallery-card" id="section-gallery">
       <div class="card-glow-bg"></div>
       <h3 class="card-headline">
-        <span class="icon">📸</span> Galeria de Momentos Mágicos
+        <span class="icon">📸</span> Momentos Lindos da Micaella
       </h3>
-      <p class="section-lead">Clique em qualquer foto para ampliar e apreciar os detalhes:</p>
+      <p class="section-lead">Clique em qualquer foto para ampliar e ver em tamanho real:</p>
 
       <div class="gallery-grid" id="gallery-grid">
-        <!-- Itens inseridos dinamicamente pelo JavaScript -->
+        <!-- Fotos de foto1.jpg a foto10.jpg renderizadas via JavaScript -->
       </div>
     </section>
 
@@ -290,15 +306,14 @@
     <section class="card rsvp-card" id="section-rsvp">
       <div class="card-glow-bg"></div>
       <div class="rsvp-header">
-        <span class="rsvp-badge">🌺 RSVP OBRIGATÓRIO 🌊</span>
+        <span class="rsvp-badge">🌺 CONFIRMAÇÃO OBRIGATÓRIA 🌊</span>
         <h3 class="card-headline">Confirmação de Presença</h3>
         <p class="section-lead">
-          Por favor, confirme sua presença até <strong id="rsvp-deadline-text">12/12/2026</strong> para prepararmos tudo com muito amor e conforto!
+          Por favor, confirme sua presença até <strong id="rsvp-deadline-text">12/12/2026</strong> para organizarmos tudo com muito carinho!
         </p>
       </div>
 
       <form id="rsvp-form" class="rsvp-form" onsubmit="handleRsvpSubmit(event)">
-        <!-- Opção Comparecimento -->
         <div class="attendance-toggle-group">
           <label class="attendance-pill active" id="pill-attending-yes">
             <input type="radio" name="attending" value="yes" checked onchange="updateAttendanceChoice(true)">
@@ -310,13 +325,11 @@
           </label>
         </div>
 
-        <!-- Nome Completo -->
         <div class="form-group">
           <label for="guest-name" class="form-label">Seu Nome Completo: <span class="req">*</span></label>
-          <input type="text" id="guest-name" name="name" required placeholder="Ex: Maria Carolina Silva" class="form-input">
+          <input type="text" id="guest-name" name="name" required placeholder="Ex: Juliana Silva" class="form-input">
         </div>
 
-        <!-- Quantidade de Pessoas (Mostrado quando confirmando presença) -->
         <div id="attending-details-fields">
           <div class="form-row-2">
             <div class="form-group">
@@ -338,20 +351,17 @@
             </div>
           </div>
 
-          <!-- Nomes dos Acompanhantes -->
           <div class="form-group">
             <label for="guest-companions" class="form-label">Nome dos Acompanhantes / Idades das Crianças:</label>
-            <input type="text" id="guest-companions" name="companionNames" placeholder="Ex: Carlos (esposo), Lucas (4 anos)" class="form-input">
+            <input type="text" id="guest-companions" name="companionNames" placeholder="Ex: Roberto, Luquinhas (3 anos)" class="form-input">
           </div>
         </div>
 
-        <!-- Recado Carinhoso -->
         <div class="form-group">
-          <label for="guest-message" class="form-label">Mensagem para a Aniversariante (Opcional):</label>
-          <textarea id="guest-message" name="message" rows="3" placeholder="Deixe uma mensagem cheia de carinho para a Micaella..." class="form-textarea"></textarea>
+          <label for="guest-message" class="form-label">Recadinho Carinhoso para a Micaella (Opcional):</label>
+          <textarea id="guest-message" name="message" rows="3" placeholder="Escreva uma mensagem especial para a Micaella..." class="form-textarea"></textarea>
         </div>
 
-        <!-- Botão de Envio -->
         <button type="submit" id="btn-submit-rsvp" class="btn-submit-luxury">
           <span class="btn-text">Confirmar Minha Resposta 🌺</span>
           <span class="btn-loader" style="display: none;">Enviando...</span>
@@ -377,44 +387,31 @@
   </main>
 
   <!-- ============================================================== -->
-  <!-- 5. RODAPÉ INSTITUCIONAL & MARCA V&V INSPIRAÇÕES                -->
+  <!-- 5. RODAPÉ                                                      -->
   <!-- ============================================================== -->
   <footer class="footer-cinematic">
     <div class="footer-inner">
-      <div class="vv-brand-logo">
-        <span class="logo-sparkle">✨</span>
-        <h4 class="brand-title">V&V INSPIRAÇÕES</h4>
-      </div>
-      <p class="brand-slogan">Cada momento merece ser inesquecível.</p>
+      <h4 class="brand-title" id="footer-title">4º ANIVERSÁRIO DA MICAELLA</h4>
+      <p class="brand-slogan" id="footer-quote">"O horizonte me chama!"</p>
       <p class="footer-copy">
-        Convite Digital Cinematográfico com tecnologia de animação, design imersivo e interatividade premium.
+        Um dia mágico preparado com todo amor e carinho para você e sua família.
       </p>
-
-      <div class="commercial-cta-box">
-        <p class="commercial-call">Deseja um convite cinematográfico impressionante como este para o aniversário do seu filho(a)?</p>
-        <button type="button" class="btn-commercial-contact" onclick="openCommercialModal()">
-          ⭐ Conheça Nossos Modelos e Valores
-        </button>
-      </div>
-
-      <div class="legal-note">
-        © 2026 V&V Inspirações. Todos os direitos reservados. Imagens e ilustrações geradas com IA de alta definição.
-      </div>
     </div>
   </footer>
 
   <!-- ============================================================== -->
-  <!-- 6. MODAL: LIGHTBOX DA GALERIA DE FOTOS                         -->
+  <!-- 6. MODAIS                                                      -->
   <!-- ============================================================== -->
+  <!-- LIGHTBOX -->
   <div id="lightbox-modal" class="modal-backdrop" onclick="closeLightbox(event)">
     <div class="lightbox-dialog" onclick="event.stopPropagation()">
       <button type="button" class="modal-close-btn" onclick="closeLightbox()">&times;</button>
       <div class="lightbox-image-wrap">
-        <img id="lightbox-img" src="" alt="Foto Ampliada">
+        <img id="lightbox-img" src="" alt="Foto da Micaella Ampliada">
       </div>
       <div class="lightbox-caption">
-        <h4 id="lightbox-title">Título da Foto</h4>
-        <p id="lightbox-desc">Legenda descritiva da imagem.</p>
+        <h4 id="lightbox-title">Foto da Micaella</h4>
+        <p id="lightbox-desc">Momentos inesquecíveis.</p>
       </div>
       <div class="lightbox-nav">
         <button type="button" class="nav-arrow prev" onclick="navigateLightbox(-1)">&#10094;</button>
@@ -423,9 +420,7 @@
     </div>
   </div>
 
-  <!-- ============================================================== -->
-  <!-- 7. MODAL: QR CODE DE ACESSO AO CONVITE                        -->
-  <!-- ============================================================== -->
+  <!-- QR MODAL -->
   <div id="qr-modal" class="modal-backdrop" onclick="closeQrModal(event)">
     <div class="qr-dialog" onclick="event.stopPropagation()">
       <button type="button" class="modal-close-btn" onclick="closeQrModal()">&times;</button>
@@ -438,15 +433,13 @@
         <canvas id="qr-code-canvas"></canvas>
       </div>
       <div class="qr-footer">
-        <span class="qr-link-copy" id="qr-link-display">https://vvinspiracoes.com.br/convite</span>
+        <span class="qr-link-copy" id="qr-link-display"></span>
         <button type="button" class="btn-copy-link" onclick="copyInviteLink()">Copiar Link 📋</button>
       </div>
     </div>
   </div>
 
-  <!-- ============================================================== -->
-  <!-- 8. MODAL: CONFIRMAÇÃO DE SUCESSO DO RSVP                      -->
-  <!-- ============================================================== -->
+  <!-- SUCESSO RSVP -->
   <div id="success-modal" class="modal-backdrop">
     <div class="success-dialog">
       <div class="success-icon-wrap">
@@ -460,37 +453,8 @@
     </div>
   </div>
 
-  <!-- ============================================================== -->
-  <!-- 9. MODAL COMERCIAL: V&V INSPIRAÇÕES (PLANOS E VENDAS)           -->
-  <!-- ============================================================== -->
-  <div id="commercial-modal" class="modal-backdrop" onclick="closeCommercialModal(event)">
-    <div class="commercial-dialog" onclick="event.stopPropagation()">
-      <button type="button" class="modal-close-btn" onclick="closeCommercialModal()">&times;</button>
-      <div class="comm-header">
-        <span class="comm-badge">PRODUTO V&V INSPIRAÇÕES</span>
-        <h3>Estruture o Convite dos Seus Sonhos</h3>
-        <p class="concept-line">"Cada momento merece ser inesquecível."</p>
-      </div>
-
-      <div class="plans-container" id="commercial-plans-container">
-        <!-- Renderizado dinamicamente com base em data/config.json -->
-      </div>
-
-      <div class="comm-contact-box">
-        <h4>Fale Diretamente com Nosso Especialista</h4>
-        <p>Personalizamos temas, cores, personagens 3D originais e trilhas sonoras para qualquer tipo de evento.</p>
-        <a id="btn-whatsapp-sales" href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20gostaria%20de%20encomendar%20um%20convite%20cinematogr%C3%A1fico%20da%20V%26V%20Inspira%C3%A7%C3%B5es!" target="_blank" rel="noopener" class="btn-wa-commercial">
-          <span class="icon">💬</span> Conversar no WhatsApp e Solicitar Orçamento
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Script QR Code Generator leve nativo embutido -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-  <!-- Script Confetes -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <!-- Script Principal da Experiência Cinematográfica -->
-  <script src="app.js?v=2.0"></script>
+  <script src="app.js?v=2.2"></script>
 </body>
 </html>

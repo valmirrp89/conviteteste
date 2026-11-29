@@ -1,12 +1,9 @@
 /**
- * V&V INSPIRAÇÕES — CONVITE DIGITAL CINEMATOGRÁFICO PREMIUM
- * Admin Dashboard Engine with Real Server-Side Authentication
+ * PAINEL ADMINISTRATIVO — 4º ANIVERSÁRIO DA MICAELLA
  */
 
-let adminToken = sessionStorage.getItem('vv_admin_token') || '';
-let currentEventId = sessionStorage.getItem('vv_admin_event_id') || 'micaella-4anos';
+let adminToken = sessionStorage.getItem('micaella_admin_token') || '';
 let allGuests = [];
-let eventData = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
   if (adminToken) {
@@ -22,9 +19,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
-// ==============================================================
-// 1. AUTENTICAÇÃO NO SERVIDOR
-// ==============================================================
 function showLoginModal() {
   document.getElementById('login-modal').style.display = 'flex';
 }
@@ -46,30 +40,21 @@ async function verifyAuthToken() {
 
 async function handleAdminLogin(e) {
   e.preventDefault();
-  const passwordInput = document.getElementById('admin-password-input');
+  const password = document.getElementById('admin-password-input').value;
   const errorMsg = document.getElementById('login-error-msg');
-  const password = passwordInput.value;
-
   errorMsg.style.display = 'none';
 
   try {
     const res = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        eventId: currentEventId,
-        password: password
-      })
+      body: JSON.stringify({ password })
     });
 
     const data = await res.json();
-
     if (res.ok && data.token) {
       adminToken = data.token;
-      currentEventId = data.eventId;
-      sessionStorage.setItem('vv_admin_token', adminToken);
-      sessionStorage.setItem('vv_admin_event_id', currentEventId);
-
+      sessionStorage.setItem('micaella_admin_token', adminToken);
       hideLoginModal();
       loadDashboardData();
     } else {
@@ -90,15 +75,11 @@ async function handleAdminLogout() {
     });
   } catch (e) {}
 
-  sessionStorage.removeItem('vv_admin_token');
-  sessionStorage.removeItem('vv_admin_event_id');
+  sessionStorage.removeItem('micaella_admin_token');
   adminToken = '';
   location.reload();
 }
 
-// ==============================================================
-// 2. CARREGAR DADOS DO DASHBOARD
-// ==============================================================
 async function loadDashboardData() {
   await Promise.all([
     loadGuests(),
@@ -108,7 +89,7 @@ async function loadDashboardData() {
 
 async function loadGuests() {
   try {
-    const res = await fetch(`/api/admin/guests?id=${currentEventId}`, {
+    const res = await fetch('/api/admin/guests', {
       headers: { 'Authorization': `Bearer ${adminToken}` }
     });
 
@@ -122,7 +103,7 @@ async function loadGuests() {
     updateKpis(data.stats);
     renderGuestsTable(allGuests);
   } catch (e) {
-    console.error('Erro ao carregar lista de convidados:', e);
+    console.error('Erro ao carregar convidados:', e);
   }
 }
 
@@ -142,8 +123,8 @@ function renderGuestsTable(guests) {
   if (!guests.length) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="9" style="text-align: center; color: rgba(244,241,222,0.5); padding: 30px;">
-          Nenhum convidado encontrado.
+        <td colspan="9" style="text-align: center; color: rgba(255,253,247,0.5); padding: 30px;">
+          Nenhum convidado confirmado ainda.
         </td>
       </tr>
     `;
@@ -170,7 +151,7 @@ function renderGuestsTable(guests) {
       <td><strong>${isAttending ? total : '-'}</strong></td>
       <td>${escapeHtml(g.companionNames || '-')}</td>
       <td style="max-width: 250px; font-style: italic; color: #ffd166;">${escapeHtml(g.message || '-')}</td>
-      <td style="font-size: 0.8rem; color: rgba(244,241,222,0.6);">${dateFormatted}</td>
+      <td style="font-size: 0.8rem; color: rgba(255,253,247,0.6);">${dateFormatted}</td>
       <td>
         <button type="button" class="btn-del-guest" onclick="deleteGuest('${g.id}', '${escapeHtml(g.name)}')">
           🗑️ Excluir
@@ -200,12 +181,10 @@ function filterGuestsTable() {
 }
 
 async function deleteGuest(id, name) {
-  if (!confirm(`Tem certeza que deseja remover "${name}" da lista de convidados?`)) {
-    return;
-  }
+  if (!confirm(`Remover "${name}" da lista de presença?`)) return;
 
   try {
-    const res = await fetch(`/api/admin/guests/${id}?id=${currentEventId}`, {
+    const res = await fetch(`/api/admin/guests/${id}`, {
       method: 'DELETE',
       headers: { 'Authorization': `Bearer ${adminToken}` }
     });
@@ -216,97 +195,151 @@ async function deleteGuest(id, name) {
       alert('Erro ao excluir convidado.');
     }
   } catch (err) {
-    alert('Erro de rede ao excluir.');
+    alert('Erro de conexão ao excluir.');
   }
 }
 
 function exportToCsv() {
-  window.location.href = `/api/admin/export-csv?id=${currentEventId}&token=${adminToken}`;
+  window.location.href = `/api/admin/export-csv?token=${adminToken}`;
 }
 
-// ==============================================================
-// 3. EDITAR CONFIGURAÇÕES DO EVENTO
-// ==============================================================
+const PREVIEW_MONTHS = [
+  'JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO',
+  'JULHO', 'AGOSTO', 'SETEMBRO', 'OUTUBRO', 'NOVEMBRO', 'DEZEMBRO'
+];
+const PREVIEW_WEEKDAYS = [
+  'DOMINGO', 'SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'QUARTA-FEIRA',
+  'QUINTA-FEIRA', 'SEXTA-FEIRA', 'SÁBADO'
+];
+
+function getVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value : '';
+}
+
+function setVal(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.value = value ?? '';
+}
+
+function updateFeaturePreview() {
+  const badge = getVal('edit-feature-badge').trim() || '🌺 SALVE ESTA DATA ESPECIAL 🌊';
+  const dateStr = getVal('edit-date');
+  const timeStart = getVal('edit-time') || '10:00';
+  const timeEnd = getVal('edit-end-time') || '18:00';
+  const customTimeText = getVal('edit-party-time-display').trim();
+  const timeDisplay = customTimeText || (timeEnd ? `${timeStart} às ${timeEnd}` : timeStart);
+
+  const partyLabel = getVal('edit-party-time-label').trim() || 'Horário da Festa:';
+  const partyNote = getVal('edit-party-time-note').trim() || '☀️ Piscina liberada o dia todo!';
+  const cakeLabel = getVal('edit-cake-time-label').trim() || 'Hora do Bolo & Parabéns:';
+  const cakeVal = getVal('edit-cake-time').trim() || '16:00 da tarde';
+  const cakeNote = getVal('edit-cake-time-note').trim() || 'Momento especial do bolo e velinhas!';
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    if (!Number.isNaN(dt.getTime())) {
+      document.getElementById('preview-cal-top').textContent = `${PREVIEW_MONTHS[m - 1]} ${y}`;
+      document.getElementById('preview-cal-day').textContent = String(d).padStart(2, '0');
+      document.getElementById('preview-cal-weekday').textContent = PREVIEW_WEEKDAYS[dt.getDay()];
+    }
+  }
+
+  document.getElementById('preview-feature-badge').textContent = badge;
+  document.getElementById('preview-time-label').textContent = partyLabel;
+  document.getElementById('preview-time-display').textContent = timeDisplay;
+  document.getElementById('preview-time-note').textContent = partyNote;
+  document.getElementById('preview-cake-label').textContent = cakeLabel;
+  document.getElementById('preview-cake-display').textContent = cakeVal;
+  document.getElementById('preview-cake-note').textContent = cakeNote;
+}
+
 async function loadEventSettings() {
   try {
-    const res = await fetch(`/api/event?id=${currentEventId}`);
+    const res = await fetch('/api/event', { cache: 'no-store' });
     if (res.ok) {
-      eventData = await res.json();
-      populateSettingsForm(eventData);
+      const ev = await res.json();
+      setVal('edit-child-name', ev.childName);
+      setVal('edit-age', ev.age);
+      setVal('edit-theme-name', ev.themeName);
+      setVal('edit-title', ev.title);
+      setVal('edit-subtitle', ev.subtitle);
+      setVal('edit-opening-quote', ev.openingQuote);
+
+      setVal('edit-feature-badge', ev.featureBadge || '🌺 SALVE ESTA DATA ESPECIAL 🌊');
+      setVal('edit-date', ev.date);
+      setVal('edit-date-subtext', ev.dateSubtext || 'Sábado de Sol e Diversão');
+      setVal('edit-party-time-label', ev.partyTimeLabel || 'Horário da Festa:');
+      setVal('edit-party-time-display', ev.partyTimeDisplay || '');
+      setVal('edit-time', ev.time);
+      setVal('edit-end-time', ev.endTime);
+      setVal('edit-party-time-note', ev.partyTimeNote || '☀️ Piscina liberada o dia todo!');
+      setVal('edit-cake-time-label', ev.cakeTimeLabel || 'Hora do Bolo & Parabéns:');
+      setVal('edit-cake-time', ev.cakeTime || '16:00 da tarde');
+      setVal('edit-cake-time-note', ev.cakeTimeNote || 'Momento especial do bolo e velinhas!');
+
+      setVal('edit-rsvp-deadline', ev.rsvpDeadline);
+      setVal('edit-location-name', ev.locationName);
+      setVal('edit-address', ev.address);
+      setVal('edit-music-title', ev.musicTitle);
+      setVal('edit-maps-url', ev.mapsUrl);
+      setVal('edit-waze-url', ev.wazeUrl);
+      setVal('edit-whatsapp-group', ev.whatsappGroupUrl);
+      setVal('edit-description', ev.description);
+
+      updateFeaturePreview();
     }
   } catch (err) {
     console.error('Erro ao ler evento:', err);
   }
 }
 
-function populateSettingsForm(ev) {
-  if (!ev) return;
-  document.getElementById('edit-child-name').value = ev.childName || '';
-  document.getElementById('edit-age').value = ev.age || '';
-  document.getElementById('edit-theme-name').value = ev.themeName || '';
-  document.getElementById('edit-title').value = ev.title || '';
-  document.getElementById('edit-opening-quote').value = ev.openingQuote || '';
-  document.getElementById('edit-date').value = ev.date || '';
-  document.getElementById('edit-rsvp-deadline').value = ev.rsvpDeadline || '';
-  document.getElementById('edit-time').value = ev.time || '';
-  document.getElementById('edit-end-time').value = ev.endTime || '';
-  document.getElementById('edit-cake-time').value = ev.cakeTime || '';
-  document.getElementById('edit-location-name').value = ev.locationName || '';
-  document.getElementById('edit-address').value = ev.address || '';
-  document.getElementById('edit-maps-url').value = ev.mapsUrl || '';
-  document.getElementById('edit-waze-url').value = ev.wazeUrl || '';
-  document.getElementById('edit-whatsapp-group').value = ev.whatsappGroupUrl || '';
-  document.getElementById('edit-description').value = ev.description || '';
-
-  const feats = ev.features || {};
-  document.getElementById('toggle-opening').checked = feats.openingCinematic !== false;
-  document.getElementById('toggle-music').checked = feats.backgroundMusic !== false;
-  document.getElementById('toggle-gallery').checked = feats.photoGallery !== false;
-  document.getElementById('toggle-countdown').checked = feats.countdown !== false;
-  document.getElementById('toggle-rsvp').checked = feats.rsvp !== false;
-}
-
 async function handleSaveEventSettings(e) {
   e.preventDefault();
+  const statusEl = document.getElementById('save-status-msg');
+  const saveBtn = document.getElementById('btn-save-settings');
+  if (statusEl) {
+    statusEl.style.display = 'none';
+    statusEl.classList.remove('error');
+  }
+  if (saveBtn) saveBtn.disabled = true;
+
+  const childName = getVal('edit-child-name').trim();
+  const age = getVal('edit-age').trim();
 
   const payload = {
-    id: currentEventId,
-    childName: document.getElementById('edit-child-name').value.trim(),
-    age: document.getElementById('edit-age').value.trim(),
-    themeName: document.getElementById('edit-theme-name').value.trim(),
-    title: document.getElementById('edit-title').value.trim(),
-    openingTitle: document.getElementById('edit-child-name').value.trim(),
-    openingSubtitle: `FAZ ${document.getElementById('edit-age').value.trim().toUpperCase()}`,
-    openingQuote: document.getElementById('edit-opening-quote').value.trim(),
-    date: document.getElementById('edit-date').value,
-    rsvpDeadline: document.getElementById('edit-rsvp-deadline').value.trim(),
-    time: document.getElementById('edit-time').value,
-    endTime: document.getElementById('edit-end-time').value,
-    cakeTime: document.getElementById('edit-cake-time').value.trim(),
-    locationName: document.getElementById('edit-location-name').value.trim(),
-    address: document.getElementById('edit-address').value.trim(),
-    mapsUrl: document.getElementById('edit-maps-url').value.trim(),
-    wazeUrl: document.getElementById('edit-waze-url').value.trim(),
-    whatsappGroupUrl: document.getElementById('edit-whatsapp-group').value.trim(),
-    description: document.getElementById('edit-description').value.trim(),
-    features: {
-      openingCinematic: document.getElementById('toggle-opening').checked,
-      backgroundMusic: document.getElementById('toggle-music').checked,
-      photoGallery: document.getElementById('toggle-gallery').checked,
-      countdown: document.getElementById('toggle-countdown').checked,
-      rsvp: document.getElementById('toggle-rsvp').checked,
-      calendarButton: true,
-      whatsappShare: true,
-      qrCode: true,
-      wazeButton: true,
-      commercialBadge: true
-    }
+    childName,
+    age,
+    themeName: getVal('edit-theme-name').trim(),
+    title: getVal('edit-title').trim(),
+    subtitle: getVal('edit-subtitle').trim(),
+    openingTitle: childName,
+    openingSubtitle: `FAZ ${age.toUpperCase()}`,
+    openingQuote: getVal('edit-opening-quote').trim(),
+    featureBadge: getVal('edit-feature-badge').trim(),
+    date: getVal('edit-date'),
+    dateSubtext: getVal('edit-date-subtext').trim(),
+    partyTimeLabel: getVal('edit-party-time-label').trim(),
+    partyTimeDisplay: getVal('edit-party-time-display').trim(),
+    time: getVal('edit-time'),
+    endTime: getVal('edit-end-time'),
+    partyTimeNote: getVal('edit-party-time-note').trim(),
+    cakeTimeLabel: getVal('edit-cake-time-label').trim(),
+    cakeTime: getVal('edit-cake-time').trim(),
+    cakeTimeNote: getVal('edit-cake-time-note').trim(),
+    rsvpDeadline: getVal('edit-rsvp-deadline').trim(),
+    locationName: getVal('edit-location-name').trim(),
+    address: getVal('edit-address').trim(),
+    musicTitle: getVal('edit-music-title').trim(),
+    mapsUrl: getVal('edit-maps-url').trim(),
+    wazeUrl: getVal('edit-waze-url').trim(),
+    whatsappGroupUrl: getVal('edit-whatsapp-group').trim(),
+    description: getVal('edit-description').trim()
   };
 
-  const newPwd = document.getElementById('edit-admin-password').value.trim();
-  if (newPwd) {
-    payload.adminPassword = newPwd;
-  }
+  const newPwd = getVal('edit-admin-password').trim();
+  if (newPwd) payload.adminPassword = newPwd;
 
   try {
     const res = await fetch('/api/admin/event', {
@@ -318,21 +351,39 @@ async function handleSaveEventSettings(e) {
       body: JSON.stringify(payload)
     });
 
-    const data = await res.json();
+    if (res.status === 401) {
+      showLoginModal();
+      return;
+    }
+
     if (res.ok) {
-      alert('Configurações atualizadas com sucesso no servidor! ✨');
-      document.getElementById('edit-admin-password').value = '';
+      setVal('edit-admin-password', '');
+      updateFeaturePreview();
+      if (statusEl) {
+        statusEl.textContent = '✅ Alterações salvas com sucesso! O convite online já foi atualizado.';
+        statusEl.style.display = 'inline-block';
+      }
+      alert('Configurações atualizadas com sucesso! ✨');
     } else {
-      alert(data.error || 'Erro ao salvar alterações.');
+      if (statusEl) {
+        statusEl.textContent = '❌ Erro ao salvar alterações.';
+        statusEl.classList.add('error');
+        statusEl.style.display = 'inline-block';
+      }
+      alert('Erro ao salvar alterações.');
     }
   } catch (err) {
-    alert('Erro de conexão com o servidor ao salvar.');
+    if (statusEl) {
+      statusEl.textContent = '❌ Erro de conexão ao salvar.';
+      statusEl.classList.add('error');
+      statusEl.style.display = 'inline-block';
+    }
+    alert('Erro de conexão ao salvar.');
+  } finally {
+    if (saveBtn) saveBtn.disabled = false;
   }
 }
 
-// ==============================================================
-// 4. NAVEGAÇÃO DE ABAS
-// ==============================================================
 function switchAdminTab(tabId, btn) {
   document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
